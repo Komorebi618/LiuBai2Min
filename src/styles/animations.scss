@@ -1,0 +1,24 @@
+// 动效集中处 —— 呼吸光圈 / 脉冲点 / 打字机 / 渐入
+// （目前留空，每个组件落地时再填充对应 keyframes）
+
+@keyframes breathe-halo {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50%      { transform: scale(1.06); opacity: 0.85; }
+}
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.3); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-breathe { animation: breathe-halo 8s ease-in-out infinite; }
+.anim-fade-in-up { animation: fade-in-up 600ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-breathe, .anim-fade-in-up { animation: none !important; }
+}

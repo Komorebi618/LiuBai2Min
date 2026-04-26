@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body { height: 100%; }
+  body {
+    background-color: #141317;
+    color: #e6e1e7;
+    font-family: 'Inter', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  #app {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  /* 禁掉默认的图片选区/拖拽，避免移动端长按 */
+  img { user-select: none; -webkit-user-drag: none; }
+}
+
+@layer components {
+  /* 玻璃卡片 — DESIGN.md §Components */
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 1rem;
+  }
+  /* 玻璃按钮 / Pill — Action button */
+  .glass-pill {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 9999px;
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+  .glass-pill:active { background-color: rgba(255, 255, 255, 0.09); }
+
+  /* 极顶/极底栏 — Environmental Bar */
+  .env-bar {
+    background-color: rgba(0, 0, 0, 0.20);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* 全大写小标签（ENVIRONMENT 等） */
+  .label-caps {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(202, 196, 208, 0.6);
+  }
+}
